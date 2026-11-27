@@ -34,7 +34,7 @@ function Tick() {
 
 export default function Pricing() {
   const [yearly, setYearly] = useState(false);
-  const [currency, setCurrency] = useState<Currency>("USD");
+  const [currency, setCurrency] = useState<Currency>("PKR");
   const billingRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const currencyRefs = useRef<(HTMLButtonElement | null)[]>([]);
   // Announced to screen readers when either switch changes (empty until then, so nothing is read on load).
@@ -98,9 +98,9 @@ export default function Pricing() {
       <div
         role="radiogroup"
         aria-label="Currency"
-        onKeyDown={(e) => radioKeys(e, ["USD", "PKR"] as const, currency, setMoney, currencyRefs)}
+        onKeyDown={(e) => radioKeys(e, ["PKR", "USD"] as const, currency, setMoney, currencyRefs)}
         className="flex w-max items-center gap-1 rounded-full border border-cream/15 bg-black/15 p-1 max-[359px]:w-full max-[359px]:max-w-64">
-        {(["USD", "PKR"] as const).map((c, i) => (
+        {(["PKR", "USD"] as const).map((c, i) => (
           <button
             key={c}
             ref={(el) => {
