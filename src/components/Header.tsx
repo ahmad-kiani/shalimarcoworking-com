@@ -8,7 +8,10 @@ import Icon from "./Icon";
 import { gutter } from "./styles";
 import Logo from "./Logo";
 
-export default function Header({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
+// tourHref: where "Book a tour" goes when it should stay on the page, e.g. "#enquiry" on the ad landing
+// page so visitors reach its form; without it, the button opens WhatsApp.
+export default function Header({ alwaysSolid = false, tourHref }: { alwaysSolid?: boolean; tourHref?: string }) {
+  const tour = tourHref ? { href: tourHref } : { href: tourLink, target: "_blank", rel: "noopener noreferrer" };
   const [scrolled, setScrolled] = useState(false);
   // The hero has its own Book a tour button, so the header one waits until the hero is scrolled past.
   const [pastHero, setPastHero] = useState(alwaysSolid);
@@ -96,9 +99,7 @@ export default function Header({ alwaysSolid = false }: { alwaysSolid?: boolean 
 
         <div className="flex items-center gap-3">
           <a
-            href={tourLink}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...tour}
             className={`hidden min-h-11 items-center rounded-sm bg-brass px-5 text-xs font-semibold tracking-[0.14em] text-ink uppercase transition-[background-color,opacity,visibility] duration-300 hover:bg-brass-light sm:flex ${
               pastHero ? "visible opacity-100" : "invisible opacity-0"
             }`}
@@ -140,9 +141,7 @@ export default function Header({ alwaysSolid = false }: { alwaysSolid?: boolean 
           ))}
         </ul>
         <a
-          href={tourLink}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...tour}
           onClick={() => setOpen(false)}
           className="mt-8 flex min-h-13 items-center short:mt-5 justify-center rounded-sm bg-brass text-sm font-semibold tracking-[0.14em] text-ink uppercase"
         >
