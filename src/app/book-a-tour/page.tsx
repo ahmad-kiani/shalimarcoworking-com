@@ -11,7 +11,7 @@ import { contact, site } from "@/content/site";
 // Kept out of search results.
 export const metadata: Metadata = {
   title: "Visit Shalimar Coworking | Blue Area, Islamabad",
-  description: "Send an enquiry to book a tour of Shalimar Coworking at ATS Centre, Blue Area, Islamabad.",
+  description: "Send an enquiry to book a tour of Shalimar Coworking at D-Chowk, Blue Area, Islamabad.",
   robots: { index: false, follow: false },
 };
 

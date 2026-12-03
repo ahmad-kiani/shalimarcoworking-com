@@ -14,7 +14,7 @@ const onDemand = pricing.onDemand.items.map((i) => `- ${i.name}: ${both(i.price)
 
 const body = `# Shalimar Coworking
 
-> Coworking space at ATS Centre, Blue Area, Islamabad, Pakistan. Hot desks, dedicated desks, private offices for 2 to 4 people, conference rooms by the hour and virtual offices.
+> Coworking space at D-Chowk, Blue Area, Islamabad, Pakistan. Hot desks, dedicated desks, private offices for 2 to 4 people, conference rooms by the hour and virtual offices.
 
 ## Contact
 - Address: ${site.address.join(", ")} (AKM Fazl-ul-Haq Road, postcode 44000)

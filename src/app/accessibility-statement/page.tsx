@@ -122,7 +122,7 @@ export default function AccessibilityStatement() {
 
       <h2>Visiting our space</h2>
       <p>
-        Shalimar is on Floor 1 of ATS Centre, Blue Area, Islamabad, and can be reached by lift or stairs. If you have
+        Shalimar is on Floor 1 at D-Chowk, Blue Area, Islamabad, and can be reached by lift or stairs. If you have
         any access needs, for example help on arrival or a particular room for a meeting, please tell us before your
         visit and we&rsquo;ll do our best to help.
       </p>

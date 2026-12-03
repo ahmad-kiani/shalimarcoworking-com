@@ -224,7 +224,7 @@ function OfferPanel({ page, deal }: { page: ReasonsPage; deal: string }) {
               <span className="mt-4 font-logo text-[2rem] leading-none sm:text-[2.5rem]">Shalimar</span>
               <span className="mt-2 pl-[0.62em] text-[0.625rem] font-semibold tracking-[0.62em] text-brass-light uppercase">Coworking</span>
               <span className="mt-5 h-px w-12 bg-brass/60" />
-              <span className="mt-4 pl-[0.22em] text-[0.75rem] font-semibold tracking-[0.22em] text-cream/75 uppercase">ATS Centre · Blue Area</span>
+              <span className="mt-4 pl-[0.22em] text-[0.75rem] font-semibold tracking-[0.22em] text-cream/75 uppercase">D-Chowk · Blue Area</span>
             </div>
           </div>
         </div>

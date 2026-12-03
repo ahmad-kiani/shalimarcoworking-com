@@ -48,7 +48,7 @@ export const nav = [
 export const hero = {
   lead: ["Room to think.", "Space to"],
   accent: "grow.",
-  body: `Hot desks, dedicated desks, private offices and conference rooms at ATS Centre, ${site.location}. Built for freelancers, remote professionals and teams working with clients around the world.`,
+  body: `Hot desks, dedicated desks, private offices and conference rooms at D-Chowk, ${site.location}. Built for freelancers, remote professionals and teams working with clients around the world.`,
   primary: { label: "Book a tour", href: tourLink },
   secondary: { label: "See pricing", href: "/#pricing" },
   // Offer pill above the headline. The longest wording that fits the headline's width is shown.
@@ -61,7 +61,7 @@ export const hero = {
 };
 
 export const marquee = [
-  "ATS Centre, Blue Area",
+  "D-Chowk, Blue Area",
   "Private offices for 2–4 people",
   "Complimentary tea & coffee",
   "Virtual office from PKR 5,000 a month",
@@ -186,7 +186,7 @@ export const pricing = {
       { name: "Conference Room", body: "Book a conference room for meetings, calls and workshops.", price: 2500, was: 4000, unit: "hour", cta: "Book a room" },
       {
         name: "Virtual Office",
-        body: "A professional address at ATS Centre, Blue Area, without renting a desk.",
+        body: "A professional address at D-Chowk, Blue Area, without renting a desk.",
         price: 5000,
         was: 7500,
         unit: "month",

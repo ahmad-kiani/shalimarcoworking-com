@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Shalimar Coworking | Coworking Space in Blue Area, Islamabad",
   description:
-    "Hot desks, dedicated desks, private offices, conference rooms and virtual offices at ATS Centre, Blue Area, Islamabad. Book a tour.",
+    "Hot desks, dedicated desks, private offices, conference rooms and virtual offices at D-Chowk, Blue Area, Islamabad. Book a tour.",
 };
 
 export const viewport: Viewport = {

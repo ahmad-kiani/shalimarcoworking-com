@@ -9,7 +9,7 @@ const business = {
   "@id": `${siteUrl}/#business`,
   name: "Shalimar Coworking",
   description:
-    "Coworking space at ATS Centre, Blue Area, Islamabad: hot desks, dedicated desks, private offices, conference rooms by the hour and virtual offices.",
+    "Coworking space at D-Chowk, Blue Area, Islamabad: hot desks, dedicated desks, private offices, conference rooms by the hour and virtual offices.",
   url: `${siteUrl}/`,
   telephone: site.phoneHref,
   email: site.email,

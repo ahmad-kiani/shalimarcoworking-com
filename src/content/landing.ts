@@ -28,18 +28,18 @@ export const lp1 = {
   code: "LP1",
   meta: {
     title: "10 reasons Islamabad professionals work from Shalimar Coworking",
-    description: `Why freelancers, remote professionals and small teams are choosing Shalimar Coworking at ATS Centre, ${site.location}.`,
+    description: `Why freelancers, remote professionals and small teams are choosing Shalimar Coworking at D-Chowk, ${site.location}.`,
   },
   eyebrow: `Coworking in ${site.location}`,
   title: ["10 reasons Islamabad's professionals are", "working from Shalimar"],
   intro:
-    "Cafés get loud, home gets distracting, and renting an office means a lease, furniture and bills. Here's why freelancers, remote workers and small teams are choosing a desk at ATS Centre instead.",
-  heroImage: { src: "/hero/poster.webp", alt: "Inside Shalimar Coworking at ATS Centre" },
+    "Cafés get loud, home gets distracting, and renting an office means a lease, furniture and bills. Here's why freelancers, remote workers and small teams are choosing a desk at D-Chowk, Blue Area instead.",
+  heroImage: { src: "/hero/poster.webp", alt: "Inside Shalimar Coworking at D-Chowk, Blue Area" },
   // Each reason shows its photo, or its icon on a green panel when there's no photo.
   reasons: [
     {
       title: "An address your clients already know",
-      body: "ATS Centre sits in Blue Area, Islamabad's business district. Easy to find, easy to reach, and an address that looks right on a business card.",
+      body: "D-Chowk sits in Blue Area, Islamabad's business district. Easy to find, easy to reach, and an address that looks right on a business card.",
       icon: "pin",
     },
     {
@@ -84,7 +84,7 @@ export const lp1 = {
     },
     {
       title: "A Blue Area address without the desk",
-      body: `Not ready for a desk yet? A virtual office gives your business a professional address at ATS Centre from ${both(room("Virtual Office").price)} a month.`,
+      body: `Not ready for a desk yet? A virtual office gives your business a professional address at D-Chowk, Blue Area from ${both(room("Virtual Office").price)} a month.`,
       icon: "mail",
     },
   ],
@@ -115,9 +115,9 @@ export const lp2 = {
   code: "LP2",
   meta: {
     title: "Your desk in Blue Area, Islamabad | Shalimar Coworking",
-    description: `Hot desks, dedicated desks and private offices at ATS Centre, ${site.location}. Up to ${sale.upTo}% off for a limited time.`,
+    description: `Hot desks, dedicated desks and private offices at D-Chowk, ${site.location}. Up to ${sale.upTo}% off for a limited time.`,
   },
-  eyebrow: `ATS Centre, ${site.location}`,
+  eyebrow: `D-Chowk, ${site.location}`,
   title: ["Your desk in Blue Area.", "Everything included."],
   intro: "High-speed internet, ergonomic furniture, meeting rooms on hand and tea and coffee all day. Pick a plan and bring your laptop.",
   // Main photo first, then the small ones underneath.
@@ -136,7 +136,7 @@ export const lp2 = {
   benefits: {
     title: ["Six reasons to", "work from here"],
     items: [
-      { icon: "pin", title: "A Blue Area address", body: "ATS Centre, in Islamabad's business district. Easy for clients to find." },
+      { icon: "pin", title: "A Blue Area address", body: "D-Chowk, in Islamabad's business district. Easy for clients to find." },
       { icon: "wifi", title: "Ready from day one", body: "High-speed internet across the floor and ergonomic furniture at every desk." },
       { icon: "people", title: "Meeting rooms on hand", body: `Book a conference room by the hour, from ${both(room("Conference Room").price)}.` },
       { icon: "cup", title: "Tea & coffee all day", body: "Complimentary, for everyone working here. No paying by the cup." },
@@ -148,7 +148,7 @@ export const lp2 = {
     title: ["Three steps to", "your desk"],
     items: [
       { title: "Message us", body: "Tap Reserve on WhatsApp and tell us which plan you'd like." },
-      { title: "Visit", body: "Come to ATS Centre and see the floor, the rooms and your desk." },
+      { title: "Visit", body: "Come to D-Chowk, Blue Area and see the floor, the rooms and your desk." },
       { title: "Start working", body: "Pick your plan, bring your laptop and get started." },
     ],
   },
@@ -173,7 +173,7 @@ export const lp2 = {
     },
     {
       q: "I only need a business address. Is that possible?",
-      a: `Yes. A virtual office gives you a professional address at ATS Centre from ${both(room("Virtual Office").price)} a month.`,
+      a: `Yes. A virtual office gives you a professional address at D-Chowk, Blue Area from ${both(room("Virtual Office").price)} a month.`,
     },
     { q: "Can I see the space before deciding?", a: `Of course. Book a tour on WhatsApp or call ${site.phone}.` },
   ],
@@ -184,13 +184,13 @@ export const lp3 = {
   code: "LP3",
   meta: {
     title: "Working for clients abroad from Islamabad? | Shalimar Coworking",
-    description: `A desk in Blue Area that's open until 3 AM and can be paid for in US dollars or rupees. Shalimar Coworking, ATS Centre, ${site.location}.`,
+    description: `A desk in Blue Area that's open until 3 AM and can be paid for in US dollars or rupees. Shalimar Coworking, D-Chowk, ${site.location}.`,
   },
   kicker: "For freelancers and remote teams",
   title: "Working for clients abroad from Islamabad? Your desk should keep up.",
   standfirst:
     "Late calls, steady internet and a place clients can visit. Here's what a desk at Shalimar Coworking in Blue Area gives people who work across time zones.",
-  byline: `Shalimar Coworking · ATS Centre, ${site.location}`,
+  byline: `Shalimar Coworking · D-Chowk, ${site.location}`,
   heroImage: { src: "/spaces/open-floor.webp", alt: "Desks on the open floor at Shalimar Coworking" },
   // Each section: a heading, its paragraphs and an optional photo after them. midCta goes after the section it names.
   sections: [
@@ -225,7 +225,7 @@ export const lp3 = {
     {
       heading: "Everything else is already there",
       body: [
-        "High-speed internet across the floor, ergonomic furniture, complimentary tea and coffee all day, and an address at ATS Centre in Blue Area, Islamabad's business district.",
+        "High-speed internet across the floor, ergonomic furniture, complimentary tea and coffee all day, and an address at D-Chowk in Blue Area, Islamabad's business district.",
         "There are shared lounges for a break between tasks, and networking events and workshops to meet the people working around you.",
       ],
       image: { src: "/spaces/community-area.webp", alt: "The community area at Shalimar" },
@@ -244,12 +244,12 @@ export const lp4 = {
   code: "LP4",
   meta: {
     title: "An office for your team in Blue Area | Shalimar Coworking",
-    description: `Private offices for teams of two to four at ATS Centre, ${site.location}. Furnished, connected and priced per seat in US dollars or rupees.`,
+    description: `Private offices for teams of two to four at D-Chowk, ${site.location}. Furnished, connected and priced per seat in US dollars or rupees.`,
   },
   eyebrow: "For teams of 2 to 4",
   title: ["Your team's office in Blue Area,", "without setting one up."],
   intro:
-    "Skip the furniture shopping, the internet installation and the separate bills. A private office at ATS Centre is ready the day your team moves in.",
+    "Skip the furniture shopping, the internet installation and the separate bills. A private office at D-Chowk, Blue Area is ready the day your team moves in.",
   heroImage: { src: "/spaces/private-office.webp", alt: "A private office at Shalimar Coworking" },
   calculator: {
     title: "What it costs for your team",
@@ -279,7 +279,7 @@ export const lp4 = {
     here: {
       heading: "A private office at Shalimar",
       items: [
-        "Move into a furnished room at ATS Centre, Blue Area",
+        "Move into a furnished room at D-Chowk, Blue Area",
         "Ergonomic desks and chairs already in place",
         "High-speed internet across the floor",
         "One monthly price per seat, in US dollars or rupees",
@@ -309,9 +309,9 @@ export const lp5 = {
   code: "LP5",
   meta: {
     title: "Which Shalimar Coworking plan suits you?",
-    description: `Answer three quick questions and see the plan and price that fit how you work, at ATS Centre, ${site.location}.`,
+    description: `Answer three quick questions and see the plan and price that fit how you work, at D-Chowk, ${site.location}.`,
   },
-  eyebrow: `Coworking at ATS Centre, ${site.location}`,
+  eyebrow: `Coworking at D-Chowk, ${site.location}`,
   title: ["Which plan fits", "the way you work?"],
   intro: "Three quick questions, then the plan and its price in US dollars and rupees. Takes about ten seconds.",
   quiz: {
@@ -346,7 +346,7 @@ export const lp5 = {
       dedicated: { plan: "Dedicated Desk", why: "A fixed desk that's yours every day, set up the way you like and waiting when you arrive." },
       office: { plan: "Private Office", why: "A seat in a private office, so calls and focused work happen behind a closed door." },
       team: { plan: "Private Office", why: "A private office for two to four people. The price is per seat, so a team of three pays three seats." },
-      address: { plan: "Virtual Office", why: "A professional address at ATS Centre, Blue Area, for your business, without renting a desk." },
+      address: { plan: "Virtual Office", why: "A professional address at D-Chowk, Blue Area, for your business, without renting a desk." },
     },
     restart: "Start again",
   },

@@ -89,14 +89,14 @@ const islamabad: ReasonsPage = {
   index: true,
   meta: {
     title: "5 Reasons Why Islamabad's Professionals Are Working From Shalimar | Shalimar Coworking",
-    description: "High-speed internet, backup power through load-shedding, client-ready meeting rooms and a Blue Area address. Here's why Islamabad's freelancers, remote workers and teams work from Shalimar Coworking at ATS Centre.",
+    description: "High-speed internet, backup power through load-shedding, client-ready meeting rooms and a Blue Area address. Here's why Islamabad's freelancers, remote workers and teams work from Shalimar Coworking at D-Chowk, Blue Area.",
     image: "/listicles/reception-desk.webp",
   },
   eyebrow: "Coworking in Blue Area, Islamabad",
   title: "5 Reasons Why Islamabad's Professionals Are Working From Shalimar",
   titleBreakAfter: "Professionals",
   titlePhoneLines: ["5 Reasons", "Why Islamabad's", "Professionals Are", "Working From Shalimar"],
-  intro: "Cafés with patchy Wi-Fi, a home desk that goes dark at load-shedding, client meetings at a noisy table. Here's why Islamabad's freelancers, remote workers and teams are moving to ATS Centre, Blue Area instead...",
+  intro: "Cafés with patchy Wi-Fi, a home desk that goes dark at load-shedding, client meetings at a noisy table. Here's why Islamabad's freelancers, remote workers and teams are moving to D-Chowk, Blue Area instead...",
   callout: verbatim(member.ruhan, member.ruhan.quote),
   compare: {
     title: "Shalimar vs. Cafés & Home",
@@ -114,7 +114,7 @@ const islamabad: ReasonsPage = {
         us: `Rooms from ${price(onDemand("Conference Room").price)}/hr`,
         them: "A noisy table",
       },
-      { label: "Business address", us: "ATS Centre, Blue Area", them: "None" },
+      { label: "Business address", us: "D-Chowk, Blue Area", them: "None" },
       {
         label: "Security",
         us: "CCTV & staffed reception",
@@ -154,7 +154,7 @@ const islamabad: ReasonsPage = {
     {
       tag: "Blue Area address",
       title: "An Address Your Clients Already Know",
-      body: `**ATS Centre, Blue Area** is Islamabad's business district: easy to find, easy to reach and right at home on a business card. Only need the address? The virtual office gives you one from ${price(onDemand("Virtual Office").price)} a month, no desk required.`,
+      body: `**D-Chowk, Blue Area**, in Islamabad's business district: easy to find, easy to reach and right at home on a business card. Only need the address? The virtual office gives you one from ${price(onDemand("Virtual Office").price)} a month, no desk required.`,
       visual: {
         src: "/listicles/reception-desk.webp",
         alt: "The Shalimar reception desk under the lit Shalimar sign",
@@ -227,7 +227,7 @@ const islamabad: ReasonsPage = {
     },
     {
       q: "I only need a business address. Is that possible?",
-      a: `Yes. A virtual office gives you a professional address at ATS Centre, Blue Area from ${both(onDemand("Virtual Office").price)} a month.`,
+      a: `Yes. A virtual office gives you a professional address at D-Chowk, Blue Area from ${both(onDemand("Virtual Office").price)} a month.`,
     },
     {
       q: "How secure is the space?",
@@ -262,11 +262,11 @@ const twinCities: ReasonsPage = {
     ...islamabad.meta,
     title: "5 Reasons Why Twin Cities Professionals Are Working From Shalimar | Shalimar Coworking",
     description:
-      "High-speed internet, backup power through load-shedding, client-ready meeting rooms and a Blue Area address. Here's why freelancers, remote workers and teams across Islamabad and Rawalpindi work from Shalimar Coworking at ATS Centre.",
+      "High-speed internet, backup power through load-shedding, client-ready meeting rooms and a Blue Area address. Here's why freelancers, remote workers and teams across Islamabad and Rawalpindi work from Shalimar Coworking at D-Chowk, Blue Area.",
   },
   title: "5 Reasons Why Twin Cities Professionals Are Working From Shalimar",
   titlePhoneLines: ["5 Reasons", "Why Twin Cities", "Professionals Are", "Working From Shalimar"],
-  intro: "Cafés with patchy Wi-Fi, a home desk that goes dark at load-shedding, client meetings at a noisy table. Here's why freelancers, remote workers and teams across the Twin Cities are moving to ATS Centre, Blue Area instead...",
+  intro: "Cafés with patchy Wi-Fi, a home desk that goes dark at load-shedding, client meetings at a noisy table. Here's why freelancers, remote workers and teams across the Twin Cities are moving to D-Chowk, Blue Area instead...",
 };
 
 // LS4: for freelancers and remote workers whose clients are abroad (the angle of /lp/3). Same layout as LS2, with
@@ -281,7 +281,7 @@ const clientsAbroad: ReasonsPage = {
   meta: {
     title: "5 Reasons Freelancers With Clients Abroad Are Working From Shalimar | Shalimar Coworking",
     description:
-      "Open until 3 AM, backup power for client calls, prices in US dollars or rupees and an address in Blue Area. Why freelancers and remote workers with clients abroad work from Shalimar Coworking at ATS Centre, Islamabad.",
+      "Open until 3 AM, backup power for client calls, prices in US dollars or rupees and an address in Blue Area. Why freelancers and remote workers with clients abroad work from Shalimar Coworking at D-Chowk, Blue Area, Islamabad.",
     image: "/hero/poster.webp",
   },
   eyebrow: "For freelancers & remote workers",
@@ -289,7 +289,7 @@ const clientsAbroad: ReasonsPage = {
   titleBreakAfter: "Abroad",
   titlePhoneLines: ["5 Reasons", "Freelancers With", "Clients Abroad Are", "Working From Shalimar"],
   intro:
-    "Your clients are in London, Dubai or New York. Your call starts as the café gets loud, or just as the power goes. Here's why freelancers and remote workers in Islamabad are taking a desk at ATS Centre, Blue Area instead...",
+    "Your clients are in London, Dubai or New York. Your call starts as the café gets loud, or just as the power goes. Here's why freelancers and remote workers in Islamabad are taking a desk at D-Chowk, Blue Area instead...",
   callout: verbatim(member.hafsa, member.hafsa.quote),
   compare: {
     title: "Shalimar vs. Cafés & Home",
@@ -332,7 +332,7 @@ const clientsAbroad: ReasonsPage = {
     {
       tag: "Blue Area address",
       title: "An Address Clients Abroad Can Trust",
-      body: `Contracts, invoices and your LinkedIn all read better with **ATS Centre, Blue Area, Islamabad** on them. Only need the address? The virtual office gives you one from ${price(onDemand("Virtual Office").price)} a month, no desk required.`,
+      body: `Contracts, invoices and your LinkedIn all read better with **D-Chowk, Blue Area, Islamabad** on them. Only need the address? The virtual office gives you one from ${price(onDemand("Virtual Office").price)} a month, no desk required.`,
       visual: { src: "/spaces/community-area.webp", alt: "The lounge at Shalimar Coworking" },
     },
   ],
@@ -383,7 +383,7 @@ const clientsAbroad: ReasonsPage = {
     },
     {
       q: "I only need a business address. Is that possible?",
-      a: `Yes. A virtual office gives you a professional address at ATS Centre, Blue Area from ${both(onDemand("Virtual Office").price)} a month.`,
+      a: `Yes. A virtual office gives you a professional address at D-Chowk, Blue Area from ${both(onDemand("Virtual Office").price)} a month.`,
     },
     {
       q: "Where are you, and can I visit first?",
@@ -413,20 +413,20 @@ const smallTeams: ReasonsPage = {
   meta: {
     title: "5 Reasons Small Teams Are Moving Their Office To Shalimar | Shalimar Coworking",
     description:
-      "Private offices for teams of 2 to 4 at ATS Centre, Blue Area, Islamabad: furnished, high-speed internet, backup power and meeting rooms, priced per seat in US dollars or rupees.",
+      "Private offices for teams of 2 to 4 at D-Chowk, Blue Area, Islamabad: furnished, high-speed internet, backup power and meeting rooms, priced per seat in US dollars or rupees.",
     image: "/listicles/private-office-portrait.webp",
   },
   eyebrow: "For teams of 2 to 4",
   title: "5 Reasons Small Teams Are Moving Their Office To Shalimar",
   titlePhoneLines: ["5 Reasons Small", "Teams Are Moving", "Their Office", "To Shalimar"],
   intro:
-    "Skip the lease, the furniture shopping, the internet installation and the separate bills. A private office at ATS Centre, Blue Area is ready when your team moves in. Here's why small teams are choosing it...",
+    "Skip the lease, the furniture shopping, the internet installation and the separate bills. A private office at D-Chowk, Blue Area is ready when your team moves in. Here's why small teams are choosing it...",
   callout: verbatim(member.ruhan, member.ruhan.quote),
   compare: {
     title: "Your Own Office vs. Moving In Here",
     them: "Your own office",
     rows: [
-      { label: "Space", us: "A furnished private office at ATS Centre", them: "Find a space, sign a lease, pay a deposit" },
+      { label: "Space", us: "A furnished private office at D-Chowk, Blue Area", them: "Find a space, sign a lease, pay a deposit" },
       { label: "Furniture", us: "Desks and chairs already in place", them: "Buy desks, chairs and storage" },
       { label: "Internet", us: "High-speed internet across the floor", them: "Arrange your own connection" },
       { label: "Power", us: "Backup power through load-shedding", them: "Buy a UPS or a generator" },
