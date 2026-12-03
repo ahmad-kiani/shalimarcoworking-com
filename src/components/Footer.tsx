@@ -33,7 +33,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-cream/10 pt-4 text-sm text-cream/50 lg:flex-row lg:items-center lg:justify-between lg:pr-20 lg:[@media(min-height:44rem)]:pr-0">
           <p className="py-2">
-            © 2026 {site.name} {site.tagline} · ATS Centre, Blue Area, Islamabad
+            © 2026 {site.name} {site.tagline} · D-Chowk, Blue Area, Islamabad
           </p>
           <ul className="-mx-2 flex flex-wrap">
             {legal.map((item) => (
