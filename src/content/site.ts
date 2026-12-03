@@ -115,7 +115,7 @@ export const spaces = {
   items: [
     { name: "Private Offices", image: "/spaces/private-office.webp", meta: "2–4 seats", body: "Your own room, with the privacy to focus. Good for small teams, business partners and consultants." },
     { name: "The Open Floor", image: "/spaces/open-floor-2.webp", meta: "Hot & dedicated desks", body: "A shared floor with flexible workstations and ergonomic furniture. Good for freelancers and remote professionals." },
-    { name: "Conference Rooms", image: "/spaces/conference-room.webp", meta: "By the hour", body: "Well-equipped rooms for team discussions, client meetings and workshops. Bookable by the hour." },
+    { name: "Conference Rooms", image: "/spaces/conference-room-2.webp", meta: "By the hour", body: "Well-equipped rooms for team discussions, client meetings and workshops. Bookable by the hour." },
     { name: "Community Areas", image: "/spaces/community-area.webp", meta: "Lounges & events", body: "Shared lounges for a break between tasks, plus regular networking events and workshops." },
   ],
 };
