@@ -78,7 +78,8 @@ export async function POST(req: Request) {
   // Phone required and checked: a full Pakistani mobile, or an international number with + or 00.
   const wa = whatsappDigits(data.phone);
   if (!wa) return invalid("phone");
-  data.phone = formatWhatsapp(wa);
+  // The form sends "+<calling code> <number>"; keep that split for display, e.g. +44 7700900123.
+  data.phone = formatWhatsapp(wa, data.phone.match(/^\+(\d{1,4}) /)?.[1]);
   if (data.interest && !interests.has(data.interest)) data.interest = "";
   const id = typeof body.id === "string" && uuidPattern.test(body.id) ? body.id : crypto.randomUUID();
 

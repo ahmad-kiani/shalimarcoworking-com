@@ -5,6 +5,7 @@ import Link from "next/link";
 import { chatLink, site } from "@/content/site";
 import Icon from "./Icon";
 import InterestSelect from "./InterestSelect";
+import PhoneInput from "./PhoneInput";
 import { formatWhatsapp, whatsappDigits } from "@/lib/phone";
 
 const field =
@@ -50,7 +51,9 @@ export default function ContactForm() {
   }, [round]);
   // Point the visitor to the field the server rejected.
   useEffect(() => {
-    if (badField) form.current?.querySelector<HTMLInputElement>(`[name="${badField}"]`)?.focus();
+    if (!badField) return;
+    const el = form.current;
+    (el?.querySelector<HTMLInputElement>(`[data-field="${badField}"]`) ?? el?.querySelector<HTMLInputElement>(`[name="${badField}"]`))?.focus();
   }, [badField]);
 
   // Props that mark a field as the one needing attention, and clear it once edited.
@@ -90,7 +93,7 @@ export default function ContactForm() {
           setBadField(field);
         }
       }
-      if (res.ok) setSentTo(formatWhatsapp(wa));
+      if (res.ok) setSentTo(formatWhatsapp(wa, fields.phone.match(/^\+(\d{1,4}) /)?.[1]));
       setStatus(res.ok ? "sent" : res.status === 400 ? "invalid" : res.status === 429 ? "rate" : "error");
     } catch {
       setStatus("error");
@@ -167,29 +170,17 @@ export default function ContactForm() {
             className={field}
           />
         </label>
-        <label>
-          <span className={label}>
-            Phone
-            <Required />
-          </span>
-          <input
-            {...invalidProps("phone")}
-            name="phone"
-            type="tel"
-            required
-            inputMode="tel"
-            autoComplete="tel"
-            enterKeyHint="next"
-            placeholder="0300 1234567"
-            className={field}
-          />
-          {/* Right under the field, so it stays in view above the phone keyboard. */}
-          {status === "invalid" && errorField === "phone" && (
-            <span id="form-error" role="alert" className="mt-2 block text-sm text-[#a33a2b]">
-              {fieldErrors.phone}
+        <PhoneInput
+          labelText={
+            <span className={label}>
+              Phone
+              <Required />
             </span>
-          )}
-        </label>
+          }
+          error={status === "invalid" && errorField === "phone"}
+          fieldClass={field}
+          fieldProps={invalidProps("phone")}
+        />
         <div className="sm:col-span-2">
           <span id="interest-label" className={label}>
             Interested in

@@ -22,7 +22,20 @@ export function whatsappDigits(input: string): string | null {
   return null;
 }
 
-// For showing back to the visitor and in the inbox: "+92 300 1234567", or "+<digits>" for other countries.
-export function formatWhatsapp(digits: string) {
-  return digits.startsWith("92") ? `+92 ${digits.slice(2, 5)} ${digits.slice(5)}` : `+${digits}`;
+// For showing back to the visitor and in the inbox: "+92 300 1234567", or "+44 7700900123" when the calling
+// code is known (from the country picker), else "+<digits>".
+export function formatWhatsapp(digits: string, dial?: string) {
+  if (digits.startsWith("92")) return `+92 ${digits.slice(2, 5)} ${digits.slice(5)}`;
+  return dial && digits.startsWith(dial) && digits.length > dial.length ? `+${dial} ${digits.slice(dial.length)}` : `+${digits}`;
+}
+
+// The full number from the country picker's calling code and what was typed after it. A number typed or
+// autofilled with its own + or 00 is used as it is. A leading trunk 0 (0300 ...) is dropped, and so is the
+// calling code typed a second time (92 300 ... with Pakistan chosen).
+export function composePhone(dial: string, national: string) {
+  const raw = national.trim();
+  if (!raw || raw.startsWith("+") || raw.startsWith("00") || !/^[\d\s().-]+$/.test(raw)) return raw;
+  let d = raw.replace(/\D/g, "").replace(/^0/, "");
+  if (dial === "92" && /^923\d{9}$/.test(d)) d = d.slice(2);
+  return `+${dial} ${d}`;
 }
