@@ -11,7 +11,19 @@ import Logo from "./Logo";
 // tourHref: where "Book a tour" goes when it should stay on the page, e.g. "#enquiry" on the ad landing
 // page so visitors reach its form; without it, the button opens WhatsApp.
 export default function Header({ alwaysSolid = false, tourHref }: { alwaysSolid?: boolean; tourHref?: string }) {
-  const tour = tourHref ? { href: tourHref } : { href: tourLink, target: "_blank", rel: "noopener noreferrer" };
+  // On a page with its own form, the jump alone can look like nothing happened (on a laptop the form is often
+  // already in view), so the click also puts the cursor in the form's first field.
+  const focusForm = () => {
+    if (!tourHref?.startsWith("#")) return;
+    requestAnimationFrame(() =>
+      document
+        .querySelector<HTMLElement>(`${tourHref} input:not([type="hidden"]):not([tabindex="-1"])`)
+        ?.focus({ preventScroll: true }),
+    );
+  };
+  const tour = tourHref
+    ? { href: tourHref, onClick: focusForm }
+    : { href: tourLink, target: "_blank", rel: "noopener noreferrer" };
   const [scrolled, setScrolled] = useState(false);
   // The hero has its own Book a tour button, so the header one waits until the hero is scrolled past.
   const [pastHero, setPastHero] = useState(alwaysSolid);
@@ -142,7 +154,10 @@ export default function Header({ alwaysSolid = false, tourHref }: { alwaysSolid?
         </ul>
         <a
           {...tour}
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            setOpen(false);
+            focusForm();
+          }}
           className="mt-8 flex min-h-13 items-center short:mt-5 justify-center rounded-sm bg-brass text-sm font-semibold tracking-[0.14em] text-ink uppercase"
         >
           Book a tour
