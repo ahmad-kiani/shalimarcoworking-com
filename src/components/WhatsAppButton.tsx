@@ -9,12 +9,14 @@ import { chatLink } from "@/content/site";
 // brings the label back. With reduced motion it opens and closes without animating and skips the pulses.
 // Always visible. Where the footer is short (laptops) the button rides up and parks just above it instead of
 // covering it; on phones and tablets, where the footer is tall, it keeps its corner over the footer's
-// reserved bottom space.
+// reserved bottom space. It fades out while it would sit on top of the enquiry form (anything marked
+// data-hides-chat), so it never covers a field or the thank-you message, and comes back once you scroll past.
 export default function WhatsAppButton() {
   const href = chatLink;
   const button = useRef<HTMLAnchorElement>(null);
   const [open, setOpen] = useState(false);
   const [pulse, setPulse] = useState(false);
+  const [covering, setCovering] = useState(false);
 
   useEffect(() => {
     // Hidden on this page (e.g. listicle pages on phones): skip the hello so it still greets on the next page.
@@ -51,17 +53,29 @@ export default function WhatsAppButton() {
       const lift = fits ? Math.min(Math.max(gap, 0), footer.offsetHeight) : 0;
       // Written straight to the element (no re-render); translate is a separate property from the hover scale.
       el.style.translate = lift ? `0 ${-lift}px` : "";
+      const b = el.getBoundingClientRect();
+      const m = 16;
+      setCovering(
+        [...document.querySelectorAll<HTMLElement>("[data-hides-chat]")].some((f) => {
+          const r = f.getBoundingClientRect();
+          return r.top < b.bottom + m && r.bottom > b.top - m && r.left < b.right + m && r.right > b.left - m;
+        }),
+      );
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
     update();
+    // Re-check when the page changes without scrolling, e.g. the form turning into its thank-you message.
+    const changes = new MutationObserver(schedule);
+    changes.observe(document.body, { childList: true, subtree: true });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     window.visualViewport?.addEventListener("resize", schedule);
     return () => {
       cancelAnimationFrame(frame);
+      changes.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       window.visualViewport?.removeEventListener("resize", schedule);
@@ -78,8 +92,9 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
+        tabIndex={covering ? -1 : undefined}
         title="Chat with us on WhatsApp"
-        className={`group fixed right-[calc(1.25rem+env(safe-area-inset-right))] bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-40 flex h-14 min-w-14 items-center justify-end rounded-full bg-[#25D366] text-ink shadow-[0_6px_20px_rgb(0_0_0/0.25)] transition-[opacity,scale] duration-300 before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:border-2 before:border-[#25D366] before:opacity-0 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:ring-2 focus-visible:ring-cream active:scale-95 motion-reduce:transition-none motion-reduce:before:hidden sm:right-[calc(1.75rem+env(safe-area-inset-right))] sm:bottom-[calc(1.75rem+env(safe-area-inset-bottom))] short:h-12 short:min-w-12 ${
+        className={`group fixed ${covering ? "pointer-events-none opacity-0" : ""} right-[calc(1.25rem+env(safe-area-inset-right))] bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-40 flex h-14 min-w-14 items-center justify-end rounded-full bg-[#25D366] text-ink shadow-[0_6px_20px_rgb(0_0_0/0.25)] transition-[opacity,scale] duration-300 before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:border-2 before:border-[#25D366] before:opacity-0 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:ring-2 focus-visible:ring-cream active:scale-95 motion-reduce:transition-none motion-reduce:before:hidden sm:right-[calc(1.75rem+env(safe-area-inset-right))] sm:bottom-[calc(1.75rem+env(safe-area-inset-bottom))] short:h-12 short:min-w-12 ${
           pulse ? "before:animate-[wa-ring_1.8s_ease-out_2]" : ""
         }`}
       >
