@@ -2,6 +2,7 @@ import { after } from "next/server";
 import { Resend } from "resend";
 import { contact, site } from "@/content/site";
 import { enquiryReply, enquiryReplyText } from "@/content/enquiry-reply";
+import { formatWhatsapp, whatsappDigits } from "@/lib/phone";
 import { confirmationHtml, notificationEmail } from "./emails";
 
 // Sends the contact form to the Shalimar inbox through Resend, then a one-time
@@ -74,7 +75,10 @@ export async function POST(req: Request) {
   const invalid = (field: "name" | "email" | "phone") => Response.json({ error: "invalid", field }, { status: 400 });
   if (!data.name) return invalid("name");
   if (!emailPattern.test(data.email)) return invalid("email");
-  if (data.phone && !/^[+\d(][\d\s()-]{5,}$/.test(data.phone)) return invalid("phone");
+  // Phone required and checked: a full Pakistani mobile, or an international number with + or 00.
+  const wa = whatsappDigits(data.phone);
+  if (!wa) return invalid("phone");
+  data.phone = formatWhatsapp(wa);
   if (data.interest && !interests.has(data.interest)) data.interest = "";
   const id = typeof body.id === "string" && uuidPattern.test(body.id) ? body.id : crypto.randomUUID();
 

@@ -5,9 +5,10 @@ import Link from "next/link";
 import { chatLink, site } from "@/content/site";
 import Icon from "./Icon";
 import InterestSelect from "./InterestSelect";
+import { formatWhatsapp, whatsappDigits } from "@/lib/phone";
 
 const field =
-  "w-full border-0 border-b border-ink/50 bg-transparent px-0 py-3 text-ink placeholder:text-ink/65 focus:border-garden focus:shadow-[inset_0_-2px_0_var(--color-garden)] focus:ring-0 focus:outline-none";
+  "w-full border-0 border-b border-ink/50 bg-transparent px-0 py-3 text-ink placeholder:text-ink/65 focus:border-garden focus:shadow-[inset_0_-2px_0_var(--color-garden)] focus:ring-0 focus:outline-none aria-invalid:border-[#a33a2b] aria-invalid:shadow-[inset_0_-2px_0_#a33a2b]";
 const label = "block text-xs font-medium tracking-[0.2em] text-muted uppercase";
 
 type Status = "idle" | "sending" | "sent" | "invalid" | "rate" | "error";
@@ -16,7 +17,7 @@ type Field = "name" | "email" | "phone";
 const fieldErrors: Record<Field, string> = {
   name: "Please enter your name.",
   email: "Please check your email address.",
-  phone: "Please check your phone number.",
+  phone: "Please enter your full phone number, like 0300 1234567.",
 };
 const Required = () => (
   <span aria-hidden="true" className="text-brass-dark">
@@ -25,7 +26,8 @@ const Required = () => (
 );
 
 // Posts the enquiry to /api/enquiry, which emails it to the Shalimar inbox
-// and sends the visitor a confirmation.
+// and sends the visitor a confirmation. The phone number is required and checked here first,
+// so a typo is caught before sending.
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [round, setRound] = useState(0);
@@ -37,6 +39,8 @@ export default function ContactForm() {
   const id = useRef<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const nameInput = useRef<HTMLInputElement>(null);
+  // The number the thank-you screen repeats back, so a visitor can spot a typo.
+  const [sentTo, setSentTo] = useState<string | null>(null);
 
   useEffect(() => {
     if (status === "sent") heading.current?.focus();
@@ -58,11 +62,21 @@ export default function ContactForm() {
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
+    const fields = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const wa = whatsappDigits(fields.phone ?? "");
+    if (!wa) {
+      setStatus("invalid");
+      setErrorField("phone");
+      setBadField(null);
+      // Re-set on the next tick so the focus effect fires even if phone was already the bad field.
+      setTimeout(() => setBadField("phone"));
+      return;
+    }
     setStatus("sending");
     setBadField(null);
     setErrorField(null);
     id.current ??= crypto.randomUUID();
-    const data = { ...Object.fromEntries(new FormData(e.currentTarget)), id: id.current };
+    const data = { ...fields, id: id.current };
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
@@ -76,6 +90,7 @@ export default function ContactForm() {
           setBadField(field);
         }
       }
+      if (res.ok) setSentTo(formatWhatsapp(wa));
       setStatus(res.ok ? "sent" : res.status === 400 ? "invalid" : res.status === 429 ? "rate" : "error");
     } catch {
       setStatus("error");
@@ -86,6 +101,7 @@ export default function ContactForm() {
     return (
       <div
         role="status"
+        data-hides-chat
         className="flex flex-col items-start justify-center rounded-sm bg-cream p-6 text-ink shadow-2xl max-[359px]:p-5 sm:p-10"
       >
         <span className="grid size-12 place-items-center rounded-full bg-garden/10 text-garden">
@@ -95,19 +111,21 @@ export default function ContactForm() {
           Thank you, we&apos;ve got it.
         </h3>
         <p className="mt-3 max-w-md text-muted">
-          We&apos;ll get back to you within 48 hours. A confirmation email is on its way; if you don&apos;t see it,
-          please check your spam folder.
+          We&apos;ll WhatsApp or call you on{" "}
+          <strong className="font-semibold whitespace-nowrap text-ink">{sentTo}</strong> within 48 hours. A
+          confirmation email is on its way; if you don&apos;t see it, please check your spam folder.
         </p>
         <button
           type="button"
           onClick={() => {
             id.current = null;
+            setSentTo(null);
             setRound((r) => r + 1);
             setStatus("idle");
           }}
           className="mt-8 inline-flex min-h-11 items-center gap-1.5 text-sm text-brass-dark underline-offset-4 hover:underline"
         >
-          Send another enquiry
+          Wrong number? Send it again
           <Icon name="arrowRight" className="size-3.5" />
         </button>
       </div>
@@ -115,7 +133,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form ref={form} key={round} onSubmit={onSubmit} aria-busy={status === "sending"} className="rounded-sm bg-cream p-6 text-ink shadow-2xl max-[359px]:p-5 sm:p-10 lg:flex lg:flex-col">
+    <form ref={form} key={round} data-hides-chat onSubmit={onSubmit} aria-busy={status === "sending"} className="rounded-sm bg-cream p-6 text-ink shadow-2xl max-[359px]:p-5 sm:p-10 lg:flex lg:flex-col">
       <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 sm:gap-y-6 lg:flex-1 lg:grid-rows-[auto_auto_auto_1fr]">
         <label aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
           Leave this empty
@@ -150,19 +168,27 @@ export default function ContactForm() {
           />
         </label>
         <label>
-          <span className={label}>Phone</span>
+          <span className={label}>
+            Phone
+            <Required />
+          </span>
           <input
             {...invalidProps("phone")}
             name="phone"
             type="tel"
+            required
             inputMode="tel"
-            pattern="[+\d\(][\d\s\(\)\-]{5,}"
-            title="Digits, spaces and an optional + only"
             autoComplete="tel"
             enterKeyHint="next"
-            placeholder="+92 …"
+            placeholder="0300 1234567"
             className={field}
           />
+          {/* Right under the field, so it stays in view above the phone keyboard. */}
+          {status === "invalid" && errorField === "phone" && (
+            <span id="form-error" role="alert" className="mt-2 block text-sm text-[#a33a2b]">
+              {fieldErrors.phone}
+            </span>
+          )}
         </label>
         <div className="sm:col-span-2">
           <span id="interest-label" className={label}>
@@ -190,7 +216,7 @@ export default function ContactForm() {
       <p aria-live="polite" className="sr-only">
         {status === "sending" ? "Sending your enquiry…" : ""}
       </p>
-      {(status === "invalid" || status === "rate") && (
+      {(status === "rate" || (status === "invalid" && errorField !== "phone")) && (
         <p id="form-error" role="alert" className="mt-4 text-sm text-[#a33a2b]">
           {status === "rate"
             ? "Too many attempts. Please try again in a few minutes."
