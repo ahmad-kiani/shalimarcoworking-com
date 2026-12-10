@@ -12,17 +12,25 @@ const fmt = (n: number) => n.toLocaleString("en-US");
 const amount = (pkr: number, c: Currency) => (c === "USD" ? usd(pkr) : pkr);
 // Price rows shrink with their column (container query units) so the price, old price and unit share one line
 // where they can. Each row takes the smallest of: full size (1rem), what fits once the small labels hit their
-// minimum size, and what fits when everything scales together (measured on the longest row of each kind), but
-// never below 0.75rem: on the narrowest phones the old price and unit wrap under the price instead.
-type Fit = { fixed: number; slope: number; whole: number };
-const planFit: Record<Currency, Fit> = { USD: { fixed: 5.1, slope: 9.3, whole: 6.4 }, PKR: { fixed: 7.4, slope: 12.7, whole: 4.6 } };
+// minimum size (and, for plans, once the old price hits its minimum too), and what fits when everything scales
+// together (measured on the longest row of each kind; for plans that's the private office's "/ seat / month"), but
+// never below the floor: on the narrowest phones the old price and unit wrap under the price instead.
+type Fit = { fixed: number; slope: number; whole: number; low?: { fixed: number; slope: number }; floor?: number };
+const planFit: Record<Currency, Fit> = {
+  USD: { fixed: 5.1, slope: 11.9, whole: 5.6, low: { fixed: 7.2, slope: 9.05 }, floor: 0.59 },
+  PKR: { fixed: 6.65, slope: 16.3, whole: 4.15, low: { fixed: 9.45, slope: 12.4 }, floor: 0.59 },
+};
 const roomFit: Record<Currency, Fit> = { USD: { fixed: 4.5, slope: 4.8, whole: 10 }, PKR: { fixed: 5.3, slope: 10.7, whole: 5.9 } };
-const fit = ({ fixed, slope, whole }: Fit) => ({
-  fontSize: `max(0.75rem, min(1rem, calc((100cqi - ${fixed}rem) / ${slope}), ${whole}cqi))`,
+const fit = ({ fixed, slope, whole, low, floor = 0.75 }: Fit) => ({
+  fontSize: `max(${floor}rem, min(1rem, calc((100cqi - ${fixed}rem) / ${slope}), ${
+    low ? `calc((100cqi - ${low.fixed}rem) / ${low.slope}), ` : ""
+  }${whole}cqi))`,
 });
 // Struck-through price: the PKR label already sits next to the main price, so PKR shows just the number.
 const wasLabel = (pkr: number, c: Currency) => (c === "USD" ? `$${fmt(usd(pkr))}` : fmt(pkr));
 const money = (pkr: number, c: Currency) => (c === "USD" ? `$${fmt(usd(pkr))}` : `PKR ${fmt(pkr)}`);
+// Private office prices are per seat, not per room: "seat / month".
+const per = (plan: { unit: string; leftUnit: string }) => (plan.leftUnit === "office" ? `seat / ${plan.unit}` : plan.unit);
 
 function Tick() {
   return (
@@ -173,7 +181,7 @@ export default function Pricing() {
                       <span className="sr-only">was </span>
                       {wasLabel(plan.was, currency)}
                     </s>
-                    <span className={`text-[max(0.75rem,0.875em)] ${featured ? "text-muted" : "text-cream/60"}`}>/ {plan.unit}</span>
+                    <span className={`text-[max(0.75rem,0.875em)] ${featured ? "text-muted" : "text-cream/60"}`}>/ {per(plan)}</span>
                   </span>
                 </p>
                 <p className={`mt-2 text-[0.8125rem] lg:min-h-[2.6em] xl:min-h-0 ${featured ? "text-muted" : "text-cream/55"}`}>
@@ -193,7 +201,7 @@ export default function Pricing() {
 
                 <a
                   href={whatsappLink(
-                    `Hi Shalimar, I'm interested in the ${plan.name} plan (${money(shown, currency)} / ${plan.unit}${
+                    `Hi Shalimar, I'm interested in the ${plan.name} plan (${money(shown, currency)} / ${per(plan)}${
                       yearly ? ", paid annually" : ""
                     }). Could you share more details?`,
                   )}

@@ -155,7 +155,7 @@ export const lp2 = {
   faq: [
     {
       q: "Can I pay in US dollars?",
-      a: `Yes. Every plan can be paid in US dollars or Pakistani rupees. A hot desk is ${dollars(plan("Hot Desk").price)} or ${pkr(plan("Hot Desk").price)} a month, a dedicated desk ${dollars(plan("Dedicated Desk").price)} or ${pkr(plan("Dedicated Desk").price)}, and a private office ${dollars(plan("Private Office").price)} or ${pkr(plan("Private Office").price)}.`,
+      a: `Yes. Every plan can be paid in US dollars or Pakistani rupees. A hot desk is ${dollars(plan("Hot Desk").price)} or ${pkr(plan("Hot Desk").price)} a month, a dedicated desk ${dollars(plan("Dedicated Desk").price)} or ${pkr(plan("Dedicated Desk").price)}, and a seat in a private office ${dollars(plan("Private Office").price)} or ${pkr(plan("Private Office").price)}.`,
     },
     {
       q: "What's included in the price?",
