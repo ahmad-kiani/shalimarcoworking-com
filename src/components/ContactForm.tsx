@@ -6,6 +6,7 @@ import { chatLink, site } from "@/content/site";
 import Icon from "./Icon";
 import InterestSelect from "./InterestSelect";
 import PhoneInput from "./PhoneInput";
+import { trackLead } from "@/lib/meta-pixel";
 import { formatWhatsapp, whatsappDigits } from "@/lib/phone";
 
 const field =
@@ -38,6 +39,8 @@ export default function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
   // One id per enquiry, so a retry after a network error never sends it twice.
   const id = useRef<string | null>(null);
+  // The id of the last enquiry sent to Meta as a Lead.
+  const leadTracked = useRef<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const nameInput = useRef<HTMLInputElement>(null);
   // The number the thank-you screen repeats back, so a visitor can spot a typo.
@@ -93,7 +96,15 @@ export default function ContactForm() {
           setBadField(field);
         }
       }
-      if (res.ok) setSentTo(formatWhatsapp(wa, fields.phone.match(/^\+(\d{1,4}) /)?.[1]));
+      if (res.ok) {
+        setSentTo(formatWhatsapp(wa, fields.phone.match(/^\+(\d{1,4}) /)?.[1]));
+        // One Lead per successful enquiry: a retry of the same enquiry (same id) isn't counted twice, while a new
+        // enquiry gets a new id and counts. Spam caught by the hidden field also gets an OK, so it's skipped.
+        if (leadTracked.current !== data.id && !fields.hp_extra) {
+          leadTracked.current = data.id;
+          trackLead(fields.interest, data.id);
+        }
+      }
       setStatus(res.ok ? "sent" : res.status === 400 ? "invalid" : res.status === 429 ? "rate" : "error");
     } catch {
       setStatus("error");

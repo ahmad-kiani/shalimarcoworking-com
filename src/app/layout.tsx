@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif, Libre_Baskerville } from "next/font/google";
+import MetaPixel from "@/components/MetaPixel";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { siteUrl } from "@/content/site";
 import "./globals.css";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <WhatsAppButton />
+        <MetaPixel />
       </body>
     </html>
   );

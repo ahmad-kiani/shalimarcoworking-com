@@ -41,16 +41,22 @@ const Phone = () => <a href={`tel:${site.phoneHref}`}>{site.phone}</a>;
 
 export default function PrivacyPolicy() {
   return (
-    <LegalPage title="Privacy Policy" updated="22 October 2026">
+    <LegalPage title="Privacy Policy" updated="11 December 2026">
       <div className="space-y-3 rounded-sm bg-sand/60 p-5 sm:p-6">
         <p className="font-semibold text-ink">In short</p>
         <ul>
-          <li>This website has no accounts, no advertising, no analytics and no cookies of our own.</li>
+          <li>
+            This website has no accounts. We use the Meta Pixel to measure our Facebook and Instagram ads, which lets
+            Meta set cookies in your browser.
+          </li>
           <li>
             We only receive personal information when you contact us, visit our space or become a member, and we use
             it to look after you.
           </li>
-          <li>We never sell your information or use it for advertising.</li>
+          <li>
+            We never sell your information. We share limited website activity with Meta to measure our ads (see{" "}
+            <a href="#cookies">cookies</a>).
+          </li>
           <li>
             Questions or requests about your information: <Email /> or <Phone />.
           </li>
@@ -175,6 +181,24 @@ export default function PrivacyPolicy() {
         </li>
       </ul>
 
+      <h3>When we measure our ads (Meta Pixel)</h3>
+      <ul>
+        <li>
+          <strong>What:</strong> the pages you visit and the buttons you click on this website, including when you tap
+          a WhatsApp button and when your enquiry is sent, with the workspace you chose. Also your IP address, browser
+          and device details, and Meta cookie IDs. When you press Send on the enquiry form, the pixel also sends Meta a
+          scrambled (hashed) code made from the email address you typed, so Meta can match the visit to people who use
+          its apps. Your name, phone number and message aren&rsquo;t sent to Meta.
+        </li>
+        <li>
+          <strong>Why:</strong> to see which of our Facebook and Instagram ads lead to visits, WhatsApp chats and
+          enquiries, and to show our ads to people likely to be interested.
+        </li>
+        <li>
+          <strong>Basis:</strong> measuring and improving our advertising.
+        </li>
+      </ul>
+
       <p>
         You don&rsquo;t have to give us any information. But without your name and an email address or phone number,
         we can&rsquo;t reply to an enquiry, and we need certain details before we can offer you a membership.
@@ -182,8 +206,16 @@ export default function PrivacyPolicy() {
 
       <H2 id="cookies" />
       <p>
-        We don&rsquo;t set any cookies of our own. The website stores one small note in your browser&rsquo;s session
-        storage so that the &ldquo;Chat with us&rdquo; greeting on the WhatsApp button appears only once per visit. It
+        We use the Meta Pixel, a small piece of code from Meta Platforms, on every page of this website. It sets a
+        cookie (_fbp and, if you arrive from a Facebook or Instagram link such as one of our ads, _fbc), each kept for up to 90 days, and can read
+        Meta&rsquo;s own cookies, so Meta can tell which of our ads led to a visit, a WhatsApp chat or an enquiry. If
+        you use Facebook or Instagram, Meta may link this to your account. You can limit this in Meta&rsquo;s{" "}
+        <Ext href="https://accountscenter.facebook.com/ad_preferences">Accounts Center ad preferences</Ext>, or by
+        blocking third-party cookies or using a content blocker in your browser.
+      </p>
+      <p>
+        We don&rsquo;t set any other cookies of our own. The website also stores one small note in your
+        browser&rsquo;s session storage so that the &ldquo;Chat with us&rdquo; greeting on the WhatsApp button appears only once per visit. It
         contains no personal information, isn&rsquo;t used for tracking and is deleted when you close the tab.
       </p>
       <p>
@@ -238,17 +270,30 @@ export default function PrivacyPolicy() {
               </td>
               <td>Carries chats you start with us. WhatsApp handles your messages under its own privacy policy.</td>
             </tr>
+            <tr>
+              <td>
+                <Ext href="https://www.facebook.com/privacy/policy/">Meta Platforms (Meta Pixel)</Ext>
+              </td>
+              <td>
+                Receives the pages you visit, the buttons you click, WhatsApp taps and sent enquiries (with the
+                workspace you chose and a scrambled code made from your email address), plus your IP address, browser
+                details and cookie IDs, to measure our Facebook and Instagram ads. Meta uses this data under its own
+                privacy policy.
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
       <p>
         We may also share information with our accountants and professional advisers, and with authorities when the
-        law requires it. We never sell your information or share it for advertising.
+        law requires it. We never sell your information. Apart from the ad measurement described above, we don&rsquo;t
+        share it for advertising.
       </p>
 
       <H2 id="transfers" />
       <p>
-        Some of these services store or process information outside Pakistan, mainly in the United States. Emails
+        Some of these services, including Meta, store or process information outside Pakistan, mainly in the United
+        States. Emails
         from our website are sent through Resend&rsquo;s servers in Japan, and its logs are kept in the United
         States. We choose established providers and rely on their contracts and security measures to protect your
         information.
@@ -272,6 +317,10 @@ export default function PrivacyPolicy() {
             <tr>
               <td>Email delivery logs (Resend)</td>
               <td>About 30 days</td>
+            </tr>
+            <tr>
+              <td>Meta Pixel cookies in your browser (_fbp, _fbc)</td>
+              <td>Up to 90 days. Meta keeps the data it receives under its own privacy policy.</td>
             </tr>
             <tr>
               <td>Visitor sign-in records</td>
